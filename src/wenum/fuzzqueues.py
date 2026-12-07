@@ -62,9 +62,10 @@ class SeedQueue(FuzzQueue):
         if item and item.discarded:
             self.queue_discard.put(item)
         else:
-            if self.queue_out.qsize() > (self.session.options.threads * 5):
-                self.queue_out.receive_seed_queue.clear()
-            self.queue_out.receive_seed_queue.wait()
+            if hasattr(self.queue_out, "receive_seed_queue"):
+                if self.queue_out.qsize() > (self.session.options.threads * 5):
+                    self.queue_out.receive_seed_queue.clear()
+                self.queue_out.receive_seed_queue.wait()
             self.queue_out.put(item)
 
     def restart(self, seed: FuzzResult):
