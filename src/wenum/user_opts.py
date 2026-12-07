@@ -4,6 +4,7 @@ import re
 import sys
 from typing import Optional
 from urllib.parse import urlparse
+from textwrap import dedent
 
 import rich.console
 
@@ -795,9 +796,36 @@ class Options:
         if the command line has a conflicting flag. If argparse specifies defaults here, the file options will always be
         overwritten, even if the user does not intend to do so.
         """
-        parser = argparse.ArgumentParser(prog="wenum",
-                                         description="A Web Fuzzer. The options follow the curl schema where possible.",
-                                         epilog="Examples")
+        parser = argparse.ArgumentParser(
+            prog="wenum",
+            description="A Web Fuzzer. The options follow the curl schema where possible.",
+            formatter_class=argparse.RawDescriptionHelpFormatter,
+            epilog=dedent("""
+                Examples:
+
+                  Basic directory enumeration:
+                    wenum -u http://example.com/FUZZ -w wordlist.txt
+
+                  Filter HTTP responses:
+                    wenum -u http://example.com/FUZZ -w wordlist.txt --hc 404
+
+                  Test request generation without sending requests:
+                    wenum -u http://example.com/FUZZ -w wordlist.txt --dry-run
+
+                  Advanced usage:
+                    wenum --hard-filter \\
+                      --plugins=default,gau,domainpath,clone,context,linkparser,sourcemap,robots,listing,sitemap,headers,backups,errors,title,links \\
+                      --hc 404 --auto-filter -R 2 \\
+                      -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101 Firefox/60.0' \\
+                      -w ~/wordlists/onelistforallmicro.txt \\
+                      -e .aspx,.html -e .txt \\
+                      -f json -o example.com \\
+                      -u http://example.com/FUZZ
+
+                Documentation:
+                  https://github.com/WebFuzzForge/wenum/wiki
+            """).strip(),
+        )
 
         request_building_group = parser.add_argument_group("Request building options")
         response_proessing_group = parser.add_argument_group("Response processing options")
