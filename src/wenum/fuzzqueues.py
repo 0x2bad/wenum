@@ -115,7 +115,7 @@ class SeedQueue(FuzzQueue):
         # Ensure that a request is sent to the base of the FUZZ path
         fuzz_word = (FuzzWord("", FuzzWordType.WORD),)
         fuzz_result = self.get_fuzz_res(fuzz_word)
-        if not self.session.cache.check_cache(fuzz_result.url):
+        if not self.session.cache.check_request_cache(fuzz_result):
             self.stats.pending_fuzz.inc()
             self.send(fuzz_result)
 
@@ -132,7 +132,7 @@ class SeedQueue(FuzzQueue):
                     break
                 fuzz_result = self.get_fuzz_res(fuzz_word)
                 # Only send out if it's not already in the cache
-                if not self.session.cache.check_cache(fuzz_result.url):
+                if not self.session.cache.check_request_cache(fuzz_result):
                     self.stats.pending_fuzz.inc()
                     self.send(fuzz_result)
 
@@ -141,7 +141,7 @@ class SeedQueue(FuzzQueue):
                     fuzz_word_ext = (FuzzWord(fuzz_word[0][0] + extension, FuzzWordType.WORD),)
                     fuzz_res_ext = self.get_fuzz_res(fuzz_word_ext)
 
-                    if not self.session.cache.check_cache(fuzz_res_ext.url):
+                    if not self.session.cache.check_request_cache(fuzz_res_ext):
                         self.stats.pending_fuzz.inc()
                         self.send(fuzz_res_ext)
 
