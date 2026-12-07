@@ -420,6 +420,17 @@ class View:
             self.console.rule(f"[dim]Response number {fuzz_result.result_number}:[/dim]", style="dim green")
             self.console.print(grid, soft_wrap=True)
 
+        # Display substituted request body
+        post_data = fuzz_result.history.params.raw_post
+        if post_data:
+            self.console.print(Text(f"  POST Data: {post_data}", style="cyan"))
+
+        # Display fuzzing payloads
+        if fuzz_result.payload_man:
+            payload = fuzz_result.payload_man.description()
+            if payload:
+                self.console.print(Text(f"  Payload:   {payload}", style="green"))
+
         # Add exception information
         if fuzz_result.exception:
             self.console.print(f" [b]ERROR[/b]: {fuzz_result.exception}")
