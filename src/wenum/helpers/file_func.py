@@ -1,25 +1,10 @@
 import os
 import sys
-import pkg_resources
 
 from chardet.universaldetector import UniversalDetector
 import chardet
 
 from ..exception import FuzzExceptInternalError
-
-
-def get_filter_help_file():
-    FILTER_HELP_FILE = "advanced.rst"
-    FILTER_HELP_DEV_FILE = "../../../docs/user/advanced.rst"
-
-    filter_help_text = None
-    try:
-        fname = pkg_resources.resource_filename("wenum", FILTER_HELP_FILE)
-        filter_help_text = open(fname).read()
-    except IOError:
-        filter_help_text = open(get_path(FILTER_HELP_DEV_FILE)).read()
-
-    return filter_help_text
 
 
 def create_dir(dir_path):
